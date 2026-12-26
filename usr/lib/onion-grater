@@ -203,6 +203,8 @@ import stem.connection
 import stem.control
 import yaml
 
+GLOBAL_ARGS: argparse.Namespace
+
 DEFAULT_LISTEN_ADDRESS = "localhost"
 DEFAULT_LISTEN_PORT = 951
 DEFAULT_COOKIE_PATH = "/run/tor/control.authcookie"

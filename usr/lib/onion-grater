@@ -1,4 +1,4 @@
-#!/usr/bin/python3 -IBu
+#!/usr/bin/python3 -Bsu
 ## Note: python3's -I argument implies -s.
 
 # This filter proxy allows fine-grained access allowlists of commands
@@ -218,8 +218,18 @@ class NoRewriteMatch(RuntimeError):
     """
 
 
+def printable(text):
+    """Make control characters visible, since clients choose what is logged."""
+    return "".join(
+        char
+        if char in "\n\t" or (char.isascii() and char.isprintable())
+        else ascii(char)[1:-1]
+        for char in text.replace("\r\n", "\n")
+    )
+
+
 def log(msg):
-    print(msg, file=sys.stderr)
+    print(printable(msg), file=sys.stderr)
     sys.stderr.flush()
 
 

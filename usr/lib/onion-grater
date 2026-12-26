@@ -201,7 +201,7 @@ import psutil
 import stem
 import stem.connection
 import stem.control
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 GLOBAL_ARGS: argparse.Namespace
 

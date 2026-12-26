@@ -1,4 +1,4 @@
-#!/usr/bin/python3 -Bsu
+#!/usr/bin/python3 -IBu
 ## Note: python3's -I argument implies -s.
 
 # This filter proxy allows fine-grained access allowlists of commands
@@ -937,7 +937,10 @@ class FilteredControlPortProxyHandler(socketserver.StreamRequestHandler):
             self.client_desc = (
                 "{aa_profile} (pid: {pid}, user: {user}, "
                 "port: {port}, filter: {filter_name})".format(
-                    aa_profile=client_apparmor_profile,
+                    ## A file name may contain line breaks.
+                    aa_profile=client_apparmor_profile.replace(
+                        "\n", "\\n"
+                    ),
                     pid=self.client_pid,
                     user=client_user,
                     port=self.client_address[1],

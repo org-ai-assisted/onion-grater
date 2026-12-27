@@ -221,10 +221,13 @@ class NoRewriteMatch(RuntimeError):
 
 
 def printable(text):
-    """Make control characters visible, since clients choose what is logged."""
+    """Make control characters visible, since clients choose what is logged.
+
+    A backslash is escaped too, so that text cannot imitate an escape."""
     return "".join(
         char
-        if char in "\n\t" or (char.isascii() and char.isprintable())
+        if char in "\n\t"
+        or (char.isascii() and char.isprintable() and char != "\\")
         else ascii(char)[1:-1]
         for char in text.replace("\r\n", "\n")
     )

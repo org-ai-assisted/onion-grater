@@ -16,7 +16,7 @@
 #### meta end
 
 import glob
-import yaml
+import yaml  # type: ignore[import-untyped]
 import os
 
 # Override elements
@@ -80,7 +80,7 @@ def main():
    ## File list
    #print(filter_files)
 
-   merged_filter_dict = {}
+   merged_filter_dict: dict = {}
 
    for filter_file in filter_files:
       try:

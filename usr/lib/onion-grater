@@ -220,10 +220,8 @@ class NoRewriteMatch(RuntimeError):
     """
 
 
-def printable(text):
-    """Make control characters visible, since clients choose what is logged.
-
-    A backslash is escaped too, so that text cannot imitate an escape."""
+def make_printable(text):
+    # Take the provided text and make it into something safe to print in a log.
     return "".join(
         char
         if char in "\n\t"
@@ -234,7 +232,7 @@ def printable(text):
 
 
 def log(msg):
-    print(printable(msg), file=sys.stderr)
+    print(make_printable(msg), file=sys.stderr)
     sys.stderr.flush()
 
 

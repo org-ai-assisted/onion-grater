@@ -30,6 +30,7 @@ def merge_yml(final_obj, parsing_obj):
    # Inputs - 2 dictionaries/list from YML/YAML file
    # "parsing_obj" is parsed and merged into "final_obj" and returned back
    # An entry without a value, such as "STREAM:", has no options to merge.
+   # https://github.com/Whonix/onion-grater/issues/17
    if final_obj is None:
       return parsing_obj
    if parsing_obj is None:

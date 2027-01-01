@@ -12,6 +12,7 @@
       #
       # Wahay 0.2 requests three onion ports for a meeting: certificate,
       # connection check and Mumble.
+      # https://github.com/Whonix/onion-grater/issues/18
       # "const certServerPort = 8181"
       # -- https://github.com/digitalautonomy/wahay/blob/299c8ee0158d09f80c911f6d0b2c3c312626ca1b/hosting/certificate.go#L30
       # "const checkConnectionPort = 12321"

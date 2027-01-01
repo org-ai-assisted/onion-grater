@@ -136,6 +136,8 @@ def main():
 
    ## Atomic replacement: a failure never leaves a missing or partial file.
    ## onion-grater only reads '*.yml', so it ignores the temporary file.
+   ## Threat model C: only root writes to this folder and systemd runs one
+   ## instance at a time, so the fixed file name needs no symlink or race guard.
    temporary_file = merged_file + '.tmp'
    with open(temporary_file, 'w') as modified:
       modified.write(comment)

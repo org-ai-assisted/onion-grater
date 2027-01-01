@@ -8,7 +8,7 @@
 ## Shipped but not enabled by default onion-grater profile.
 #### meta end
 
-## Not functional with any known Ricochet version. Cannot be fixed in this profile.
+## No known Ricochet version can use this profile. Cannot be fixed in this profile.
 ##
 ## Ricochet Refresh always starts its own Tor, never using onion-grater.
 ## "// Launch a bundled Tor instance"

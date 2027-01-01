@@ -86,7 +86,8 @@ def main():
    merged_filter_dict: dict[Any, Any] = {}
    merged_files = []
 
-   ## A skipped profile only makes the filter stricter.
+   ## Skipping a profile results in the filter of the remaining profiles. This
+   ## also drops 'suppress' and 'response' rules of the skipped profile.
    for filter_file in filter_files:
       try:
          with open(filter_file, "rb") as fh:

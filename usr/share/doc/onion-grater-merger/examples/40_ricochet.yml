@@ -8,8 +8,31 @@
 ## Shipped but not enabled by default onion-grater profile.
 #### meta end
 
-## TODO: restrict number of ports / instances
-##       https://github.com/ricochet-im/ricochet/issues/30#issuecomment-271646818
+## Not functional with any known Ricochet version. Cannot be fixed in this profile.
+##
+## Ricochet Refresh always starts its own Tor, never using onion-grater.
+## "// Launch a bundled Tor instance"
+## -- https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/tor/TorManager.cpp#L163
+##
+## Its local port cannot be restricted to a range here: it is random (port 0).
+## "m_incomingServer->listen(QHostAddress::LocalHost, 0)"
+## -- https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/core/UserIdentity.cpp#L105
+##
+## Upstream closed the pull request to use the system Tor, without merging (2022-04-13).
+## "I have very little interest in adding and maintaining any more functionality to the current Ricochet-Refresh backend."
+## -- https://github.com/blueprint-freespeech/ricochet-refresh/pull/101#issuecomment-1103093469
+## (archived https://web.archive.org/web/20260219151152/https://github.com/blueprint-freespeech/ricochet-refresh/pull/101)
+##
+## Upstream closed the pull request for the listen address, without merging (2022-04-13).
+## "all work in this space should happen in Gosling."
+## -- https://github.com/blueprint-freespeech/ricochet-refresh/pull/102#issuecomment-1098390786
+## (archived https://web.archive.org/web/20260219151159/https://github.com/blueprint-freespeech/ricochet-refresh/pull/102)
+##
+## The original Ricochet requests only v2 onion services.
+## "out += " NEW:RSA1024";"
+## -- https://github.com/ricochet-im/ricochet/blob/a22c729b3e912794a8af65879ed1b38573385657/src/tor/AddOnionCommand.cpp#L59
+## "Tor no longer allows creating v2 services"
+## -- https://gitlab.torproject.org/tpo/core/tor/-/blob/7102877824d05ede173efa22c5dbe10e8109daf8/ReleaseNotes#L3073
 
 ---
 - exe-paths:

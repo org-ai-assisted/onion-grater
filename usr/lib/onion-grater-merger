@@ -96,7 +96,7 @@ def main():
          ## onion-grater-add creates symlinks. The target can be gone.
          print(f"WARNING: skipping dangling symlink: {filter_file}", file=sys.stderr)
          continue
-      except (yaml.parser.ParserError, yaml.scanner.ScannerError) as error:
+      except yaml.YAMLError as error:
          print(f"ERROR: skipping invalid YAML: {filter_file}: {error}", file=sys.stderr)
          continue
       if filters is None:

@@ -776,7 +776,10 @@ class FilteredControlPortProxyHandler(socketserver.StreamRequestHandler):
             try:
                 with open(filter_file, "rb") as fh:
                     filters = yaml.safe_load(fh.read())
-                    name = re.sub(r"\.yml$", "", os.path.basename(filter_file))
+                    if filters is None:
+                        log(f"filter '{filter_file}' is empty and was not loaded")
+                        continue
+                    name =re.sub(r"\.yml$", "", os.path.basename(filter_file))
                     for filter_ in filters:
                         if name not in filter_:
                             filter_["name"] = name

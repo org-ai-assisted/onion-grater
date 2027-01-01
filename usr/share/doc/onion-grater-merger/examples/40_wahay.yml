@@ -7,7 +7,7 @@
     - 'amnesia'
   commands:
     ADD_ONION:
-      # TODO: Make Wahay restrict the local port range it listens on.
+      # TODO HUMAN ONLY: Make Wahay restrict the local port range it listens on.
       # Whonix will use 0.0.0.0; most other OS's will use 127.0.0.1.
       #
       # Wahay 0.2 requests three onion ports for a meeting: certificate,

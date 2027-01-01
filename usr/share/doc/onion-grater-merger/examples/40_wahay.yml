@@ -9,8 +9,25 @@
     ADD_ONION:
       # TODO: Make Wahay restrict the local port range it listens on.
       # Whonix will use 0.0.0.0; most other OS's will use 127.0.0.1.
-      - pattern:     'NEW:(\S+) Port=8181,(?:127.0.0.1|0.0.0.0):(\S+) Port=64738,(?:127.0.0.1|0.0.0.0):(\S+)'
-        replacement: 'NEW:{} Port=8181,{client-address}:{} Port=64738,{client-address}:{} Flags=DiscardPK'
+      #
+      # Wahay 0.2 requests three onion ports for a meeting: certificate,
+      # connection check and Mumble.
+      # "const certServerPort = 8181"
+      # -- https://github.com/digitalautonomy/wahay/blob/299c8ee0158d09f80c911f6d0b2c3c312626ca1b/hosting/certificate.go#L30
+      # "const checkConnectionPort = 12321"
+      # -- https://github.com/digitalautonomy/wahay/blob/299c8ee0158d09f80c911f6d0b2c3c312626ca1b/hosting/connection_checker.go#L19
+      # "DefaultPort = 64738"
+      # -- https://github.com/digitalautonomy/wahay/blob/299c8ee0158d09f80c911f6d0b2c3c312626ca1b/hosting/service.go#L22
+      #
+      # The Tor library of Wahay sends them in ascending order.
+      # "sort.Ints(ports)"
+      # -- https://github.com/wybiral/torgo/blob/5fd9910eab3125e20055492e54cdee2e11574aa1/onion.go#L26
+      #
+      # Local ports are random, 10000 to 59999.
+      # "return 10000 + int(randomInt31(50000))"
+      # -- https://github.com/digitalautonomy/wahay/blob/299c8ee0158d09f80c911f6d0b2c3c312626ca1b/config/utils.go#L67
+      - pattern:     'NEW:(\S+) Port=8181,(?:127\.0\.0\.1|0\.0\.0\.0):([1-5][0-9]{4}) Port=12321,(?:127\.0\.0\.1|0\.0\.0\.0):([1-5][0-9]{4}) Port=64738,(?:127\.0\.0\.1|0\.0\.0\.0):([1-5][0-9]{4})'
+        replacement: 'NEW:{} Port=8181,{client-address}:{} Port=12321,{client-address}:{} Port=64738,{client-address}:{} Flags=DiscardPK'
     DEL_ONION:
       - '\S+'
     GETINFO:

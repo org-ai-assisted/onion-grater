@@ -201,7 +201,9 @@ import psutil
 import stem
 import stem.connection
 import stem.control
-import yaml
+import yaml  # type: ignore[import-untyped]
+
+GLOBAL_ARGS: argparse.Namespace
 
 DEFAULT_LISTEN_ADDRESS = "localhost"
 DEFAULT_LISTEN_PORT = 951
@@ -218,8 +220,19 @@ class NoRewriteMatch(RuntimeError):
     """
 
 
+def make_printable(text):
+    # Take the provided text and make it into something safe to print in a log.
+    return "".join(
+        char
+        if char in "\n\t"
+        or (char.isascii() and char.isprintable() and char != "\\")
+        else ascii(char)[1:-1]
+        for char in text.replace("\r\n", "\n")
+    )
+
+
 def log(msg):
-    print(msg, file=sys.stderr)
+    print(make_printable(msg), file=sys.stderr)
     sys.stderr.flush()
 
 
@@ -763,7 +776,10 @@ class FilteredControlPortProxyHandler(socketserver.StreamRequestHandler):
             try:
                 with open(filter_file, "rb") as fh:
                     filters = yaml.safe_load(fh.read())
-                    name = re.sub(r"\.yml$", "", os.path.basename(filter_file))
+                    if filters is None:
+                        log(f"filter '{filter_file}' is empty and was not loaded")
+                        continue
+                    name =re.sub(r"\.yml$", "", os.path.basename(filter_file))
                     for filter_ in filters:
                         if name not in filter_:
                             filter_["name"] = name
@@ -927,7 +943,10 @@ class FilteredControlPortProxyHandler(socketserver.StreamRequestHandler):
             self.client_desc = (
                 "{aa_profile} (pid: {pid}, user: {user}, "
                 "port: {port}, filter: {filter_name})".format(
-                    aa_profile=client_apparmor_profile,
+                    ## A file name may contain line breaks.
+                    aa_profile=client_apparmor_profile.replace(
+                        "\n", "\\n"
+                    ),
                     pid=self.client_pid,
                     user=client_user,
                     port=self.client_address[1],

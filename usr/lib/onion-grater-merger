@@ -103,6 +103,11 @@ def main():
       if filters is None:
          print(f"WARNING: skipping empty profile: {filter_file}", file=sys.stderr)
          continue
+      if not isinstance(filters, list) or not all(
+            entry is None or isinstance(entry, dict) for entry in filters):
+         print(f"ERROR: skipping profile that is not a list of filters: {filter_file}",
+               file=sys.stderr)
+         continue
       for i in range(len(filters)):
          merged_filter_dict = merge_yml(merged_filter_dict,filters[i])
       merged_files.append(filter_file)
